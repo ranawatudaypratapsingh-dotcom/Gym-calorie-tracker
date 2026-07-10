@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Gym Calorie Tracker{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Welcome back, {{ user.name }}! Here's your summary for today.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card stat-burned">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-value">{{ stats.calories_burned }}</div>
+        <div class="stat-label">Calories Burned</div>
+    </div>
+
+    <div class="stat-card stat-consumed">
+        <div class="stat-icon">🍽️</div>
+        <div class="stat-value">{{ stats.calories_consumed }}</div>
+        <div class="stat-label">Calories Consumed</div>
+    </div>
+
+    <div class="stat-card stat-net">
+        <div class="stat-icon">⚖️</div>
+        <div class="stat-value">{{ stats.net_calories }}</div>
+        <div class="stat-label">Net Calories</div>
+        <div class="stat-hint">Consumed − Burned</div>
+    </div>
+
+    <div class="stat-card stat-workouts">
+        <div class="stat-icon">💪</div>
+        <div class="stat-value">{{ stats.total_workouts }}</div>
+        <div class="stat-label">Total Workouts</div>
+    </div>
+
+    <div class="stat-card stat-meals">
+        <div class="stat-icon">📋</div>
+        <div class="stat-value">{{ stats.total_meals }}</div>
+        <div class="stat-label">Meals Logged</div>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="action-buttons">
+        <a href="/workouts" class="btn btn-primary">Log a Workout</a>
+        <a href="/meals" class="btn btn-secondary">Log a Meal</a>
+        <a href="/history" class="btn btn-outline">View History</a>
+    </div>
+</div>
+{% endblock %}

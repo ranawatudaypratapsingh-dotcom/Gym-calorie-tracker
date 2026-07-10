@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gym Calorie Tracker{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% if user is defined and user %}
+    <nav class="navbar">
+        <div class="nav-brand">Gym Calorie Tracker</div>
+        <ul class="nav-links">
+            <li><a href="/dashboard" class="{% if request.url.path == '/dashboard' %}active{% endif %}">Dashboard</a></li>
+            <li><a href="/workouts" class="{% if request.url.path.startswith('/workouts') %}active{% endif %}">Workouts</a></li>
+            <li><a href="/meals" class="{% if request.url.path.startswith('/meals') %}active{% endif %}">Meals</a></li>
+            <li><a href="/history" class="{% if request.url.path == '/history' %}active{% endif %}">History</a></li>
+            <li><a href="/profile" class="{% if request.url.path == '/profile' %}active{% endif %}">Profile</a></li>
+            <li><a href="/logout" class="nav-logout">Logout</a></li>
+        </ul>
+    </nav>
+    {% endif %}
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>Gym Calorie Tracker &mdash; Built with Python &amp; FastAPI</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

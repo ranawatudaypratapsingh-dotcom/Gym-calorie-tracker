@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Gym Calorie Tracker{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Profile</h1>
+    <p>View and update your personal information.</p>
+</div>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+{% if success %}
+<div class="alert alert-success">{{ success }}</div>
+{% endif %}
+
+<div class="two-column">
+    <div class="card">
+        <h2>Account Info</h2>
+        <div class="profile-info">
+            <div class="info-row">
+                <span class="info-label">Name</span>
+                <span class="info-value">{{ user.name }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email</span>
+                <span class="info-value">{{ user.email }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Gender</span>
+                <span class="info-value">{{ user.gender }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Member Since</span>
+                <span class="info-value">{{ user.created_at.strftime('%B %d, %Y') }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Update Profile</h2>
+        <p class="card-subtitle">You can update your age, height, and weight.</p>
+
+        <form method="post" action="/profile" class="form">
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" required min="10" max="120" value="{{ user.age }}">
+            </div>
+
+            <div class="form-group">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" name="height" required min="50" max="300" step="0.1" value="{{ user.height }}">
+            </div>
+
+            <div class="form-group">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" name="weight" required min="20" max="500" step="0.1" value="{{ user.weight }}">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
